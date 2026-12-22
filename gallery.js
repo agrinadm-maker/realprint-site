@@ -1,12 +1,12 @@
 (() => {
   "use strict";
   const map = {
-    "vizitki-realprint.png":"business-cards", "stamps-example.png":"stamps",
-    "custom-mugs.png":"mugs", "photo-prints.png":"photos", "custom-shirts.png":"shirts",
-    "custom-pillows.png":"pillows", "drawings.png":"drawings", "self-adhesive-film.png":"vinyl",
-    "banners.png":"banners", "plotter-cutting.png":"plotter", "brochure-work.png":"brochures",
-    "lamination.png":"lamination", "photo-interior.webp":"canvas", "poligrafiya.webp":"calendars",
-    "flyers.png":"flyers"
+    "covers/vizitki-realprint.webp":"business-cards", "covers/stamps-example.webp":"stamps",
+    "covers/custom-mugs.webp":"mugs", "covers/photo-prints.webp":"photos", "covers/custom-shirts.webp":"shirts",
+    "covers/custom-pillows.webp":"pillows", "covers/drawings.webp":"drawings", "covers/self-adhesive-film.webp":"vinyl",
+    "covers/banners.webp":"banners", "covers/plotter-cutting.webp":"plotter", "covers/brochure-work.webp":"brochures",
+    "covers/lamination.webp":"lamination", "photo-interior.webp":"canvas", "poligrafiya.webp":"calendars",
+    "covers/flyers.webp":"flyers"
   };
   const dialog = document.querySelector(".gallery-dialog");
   if (!dialog) return;

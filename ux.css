@@ -1,0 +1,88 @@
+/* Usability improvements: keep the original visual identity. */
+:focus-visible{outline:2px solid #185f70;outline-offset:3px}
+.hero.wrap,.section.wrap{padding-left:28px;padding-right:28px}
+.top{gap:16px}
+.mobile-menu-toggle{display:none}
+.header-phone{white-space:nowrap;flex-shrink:0}
+.phone-short{display:none}
+.sectionhead{margin-bottom:24px}
+.service-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;font-size:15px}
+.service-picker label{font-weight:700}
+.service-picker select{min-height:44px;max-width:100%;width:min(440px,100%);background:var(--white);border:1px solid #929c96;border-radius:6px;color:var(--ink);font:inherit;padding:10px 12px}
+.service-price-note{color:var(--muted);font-size:14px;margin:0 0 16px}
+.service-list{scrollbar-width:thin;padding-bottom:14px}
+.service-list::-webkit-scrollbar{display:block;height:8px}
+.service-list::-webkit-scrollbar-thumb{background:#a7afa8;border-radius:8px}
+.service-feature{height:auto;min-height:0;gap:0;flex-basis:330px}
+.service-feature .service-hint{margin:0 0 18px;color:#4f5b58;font-size:14px;line-height:1.4}
+.service-feature .num{color:#884529}
+.service-request{min-height:44px;margin-top:auto;align-self:stretch}
+.service-controls{gap:16px;justify-content:center}
+.service-prev,.service-next{width:48px;height:48px;flex:0 0 48px;line-height:1}
+.service-prev:disabled,.service-next:disabled{opacity:.42;cursor:default}
+.service-position{font-size:14px;color:#4f5b58;min-width:88px;text-align:center}
+.service-gallery .gallery-arrow,.gallery-stage .gallery-arrow{width:44px;height:44px}
+.gallery-request{min-height:44px}
+.request-dialog{max-height:calc(100dvh - 24px);overflow:auto}
+.request-box{padding:24px}
+.request-close,.gallery-dialog-close{min-width:44px;min-height:44px;right:10px;top:10px}
+.request-title{margin-right:44px;margin-bottom:16px}
+.request-form{gap:10px}
+.request-field{display:grid;gap:5px;font-weight:700;font-size:14px}
+.request-field input,.request-field textarea{font-weight:400}
+.request-captcha{flex-wrap:wrap}
+.request-captcha input{min-height:44px}
+.request-error:empty{display:none}
+.request-consent{min-height:44px;align-items:center}
+.request-consent input{width:20px;height:20px;flex:0 0 20px}
+.request-submit{background:var(--ink);color:var(--white);min-height:48px}
+.request-submit:hover{background:#34413e}
+.request-service{color:#884529}
+.request-hint{color:#4f5b58;font-size:13px}
+.request-status{color:#315e32;font-size:13px;margin:0}
+.request-status:empty{display:none}
+.contact-map-bg{min-height:0;padding:64px 28px;background:#dce7d1}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.contact-copy{width:100%;background:var(--paper);box-shadow:none}
+.route-panel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:32px;background:var(--white);border-radius:8px;border:1px solid var(--line)}
+.route-panel svg{width:56px;height:56px;color:var(--ink)}
+.route-panel h3{margin:0;font-size:clamp(23px,3vw,34px);line-height:1.2}
+.route-panel p{margin:0;color:#4f5b58}
+.route-panel .map-open{position:static;display:inline-flex;justify-content:center;align-items:center;background:var(--green);box-shadow:none;padding:13px 15px;min-height:44px;max-width:100%}
+@media(max-width:760px){
+ .hero.wrap,.section.wrap{padding-left:20px;padding-right:20px}
+ .top{position:sticky;top:0;z-index:10;background:var(--paper);height:auto;min-height:70px;gap:8px;padding:8px 14px;flex-wrap:nowrap}
+ .top .brand{font-size:19px;letter-spacing:-.7px;white-space:nowrap}
+ .header-phone{font-size:12px;padding:11px 9px;min-height:44px}
+ .mobile-menu-toggle{display:inline-flex;justify-content:center;align-items:center;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:5px;width:44px;height:44px;flex:0 0 44px;font-size:21px;cursor:pointer}
+ .top nav{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 15px #17201f16;flex-direction:column;gap:0}
+ .top nav.is-open{display:flex}
+ .top nav a{padding:12px 10px;line-height:20px;min-height:44px}
+ #services,#about,#contacts,#top{scroll-margin-top:76px}
+ .hero{padding-top:38px;padding-bottom:40px;gap:24px}
+ .hero h1{font-size:clamp(37px,11vw,52px);letter-spacing:-2px}
+ .hero .lead{font-size:17px}
+ .collage{min-height:280px}
+ .poster{inset:30px 45px 35px 48px;padding:19px}
+ .poster strong{font-size:clamp(29px,9vw,45px);letter-spacing:-2px}
+ .poster small{font-size:9px;letter-spacing:1px}
+ .poster b{font-size:10px;padding:8px}
+ .section h2{letter-spacing:-2px}
+ .service-picker{display:grid;gap:7px}
+ .service-picker select{width:100%;min-width:0}
+ .service-feature{flex-basis:min(330px,82vw);height:auto;min-height:0}
+ .service-request{margin-top:auto}
+ .contact-map-bg{min-height:0;padding:36px 20px}
+ .contact-wrap{grid-template-columns:1fr;gap:16px}
+ .contact-copy,.route-panel{padding:20px}
+ .contact-copy h2{font-size:36px;letter-spacing:-2px}
+ .request-box{padding:18px}
+ .request-form textarea{min-height:72px}
+ .request-title{font-size:20px}
+}
+@media(max-width:390px){
+ .top .brand{font-size:17px}
+ .phone-full{display:none}
+ .phone-short{display:inline}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
