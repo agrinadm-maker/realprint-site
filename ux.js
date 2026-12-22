@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const rail=document.querySelector(".service-list"),cards=[...rail.querySelectorAll(".service-feature")],dialog=document.querySelector(".request-dialog"),form=document.querySelector(".request-form"),phone=form.querySelector("[name=phone]"),question=form.querySelector("[name=question]"),captcha=form.querySelector("[name=captcha]"),error=form.querySelector(".request-error"),status=form.querySelector(".request-status"),selector=document.querySelector("#service-select"),position=document.querySelector(".service-position"),prev=document.querySelector(".service-prev"),next=document.querySelector(".service-next");
+const rail=document.querySelector(".service-list"),cards=[...rail.querySelectorAll(".service-feature")],dialog=document.querySelector(".request-dialog"),form=document.querySelector(".request-form"),phone=form.querySelector("[name=phone]"),question=form.querySelector("[name=question]"),captcha=form.querySelector("[name=captcha]"),error=form.querySelector(".request-error"),status=form.querySelector(".request-status"),selector=document.querySelector("#service-select");
 let a=0,b=0;
 const menu=document.querySelector(".mobile-menu-toggle"),nav=document.querySelector("#site-navigation");
 function closeMenu(){menu.setAttribute("aria-expanded","false");nav.classList.remove("is-open");}
@@ -35,19 +35,14 @@ form.addEventListener("submit",event=>{
  window.location.href="mailto:realprint43@yandex.ru?subject="+subject+"&body="+body;
 });
 function motion(){return matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";}
-function update(){
- const viewport=rail.getBoundingClientRect();
- const visible=cards.map((card,i)=>{const rect=card.getBoundingClientRect();const width=Math.max(0,Math.min(rect.right,viewport.right)-Math.max(rect.left,viewport.left));return width>=rect.width*.5?i+1:0;}).filter(Boolean);
- if(visible.length){const first=visible[0],last=visible[visible.length-1];position.textContent=(first===last?String(first):first+"–"+last)+" из "+cards.length;}
- prev.disabled=rail.scrollLeft<=3;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-3;
-}
-function step(direction){
- const cardWidth=cards[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0);
- const perPage=Math.max(1,Math.floor(rail.clientWidth/cardWidth));
- rail.scrollBy({left:direction*cardWidth*perPage,behavior:motion()});
-}
-selector.addEventListener("change",()=>{if(selector.value==="")return;const card=cards[Number(selector.value)];if(card)rail.scrollTo({left:rail.scrollLeft+card.getBoundingClientRect().left-rail.getBoundingClientRect().left-2,behavior:motion()});});
-prev.addEventListener("click",()=>step(-1));next.addEventListener("click",()=>step(1));
-rail.addEventListener("keydown",event=>{if(event.target!==rail)return;if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();step(event.key==="ArrowLeft"?-1:1);}});
-rail.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
+selector.addEventListener("change",()=>{
+ cards.forEach(card=>card.classList.remove("service-selected"));
+ if(selector.value==="")return;
+ const card=cards[Number(selector.value)];
+ if(!card)return;
+ card.classList.add("service-selected");
+ card.scrollIntoView({block:"start",behavior:motion()});
+ card.querySelector("h3").setAttribute("tabindex","-1");
+ card.querySelector("h3").focus({preventScroll:true});
+});
 })();
