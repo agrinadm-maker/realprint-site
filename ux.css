@@ -6,14 +6,11 @@
 .header-phone{white-space:nowrap;flex-shrink:0}
 .phone-short{display:none}
 .sectionhead{margin-bottom:24px}
-.service-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;font-size:15px}
-.service-picker label{font-weight:700}
-.service-picker select{min-height:44px;max-width:100%;width:min(440px,100%);background:var(--white);border:1px solid #929c96;border-radius:6px;color:var(--ink);font:inherit;padding:10px 12px}
 .service-price-note{color:var(--muted);font-size:14px;margin:0 0 16px}
 .service-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:visible;scroll-snap-type:none;padding:0;align-items:stretch}
 
 
-.service-feature{height:auto;min-width:0;min-height:0;gap:0;scroll-margin-top:24px;scroll-snap-align:none}.service-feature.service-selected{outline:2px solid #185f70;outline-offset:3px}
+.service-feature{height:auto;min-width:0;min-height:0;gap:0;scroll-margin-top:24px;scroll-snap-align:none}
 .service-feature .service-hint{margin:0 0 18px;color:#4f5b58;font-size:14px;line-height:1.4}
 .service-feature .num{color:#884529}
 .service-request{min-height:44px;margin-top:auto;align-self:stretch}
@@ -64,8 +61,6 @@
  .poster small{font-size:9px;letter-spacing:1px}
  .poster b{font-size:10px;padding:8px}
  .section h2{letter-spacing:-2px}
- .service-picker{display:grid;gap:7px}
- .service-picker select{width:100%;min-width:0}
  .service-feature{height:auto;min-height:0;scroll-margin-top:82px}
  .service-request{margin-top:auto}
  .contact-map-bg{min-height:0;padding:36px 20px}

@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const rail=document.querySelector(".service-list"),cards=[...rail.querySelectorAll(".service-feature")],dialog=document.querySelector(".request-dialog"),form=document.querySelector(".request-form"),phone=form.querySelector("[name=phone]"),question=form.querySelector("[name=question]"),captcha=form.querySelector("[name=captcha]"),error=form.querySelector(".request-error"),status=form.querySelector(".request-status"),selector=document.querySelector("#service-select");
+const rail=document.querySelector(".service-list"),cards=[...rail.querySelectorAll(".service-feature")],dialog=document.querySelector(".request-dialog"),form=document.querySelector(".request-form"),phone=form.querySelector("[name=phone]"),question=form.querySelector("[name=question]"),captcha=form.querySelector("[name=captcha]"),error=form.querySelector(".request-error"),status=form.querySelector(".request-status");
 let a=0,b=0;
 const menu=document.querySelector(".mobile-menu-toggle"),nav=document.querySelector("#site-navigation");
 function closeMenu(){menu.setAttribute("aria-expanded","false");nav.classList.remove("is-open");}
@@ -33,16 +33,5 @@ form.addEventListener("submit",event=>{
  const subject=encodeURIComponent("Заявка: "+service),body=encodeURIComponent("Услуга: "+service+"\nТелефон: "+phone.value+"\nЗадача: "+question.value);
  status.textContent="Письмо не отправлено автоматически. Проверьте и отправьте его в почтовой программе. Если она не открылась, свяжитесь с типографией по телефону или ВКонтакте.";
  window.location.href="mailto:realprint43@yandex.ru?subject="+subject+"&body="+body;
-});
-function motion(){return matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";}
-selector.addEventListener("change",()=>{
- cards.forEach(card=>card.classList.remove("service-selected"));
- if(selector.value==="")return;
- const card=cards[Number(selector.value)];
- if(!card)return;
- card.classList.add("service-selected");
- card.scrollIntoView({block:"start",behavior:motion()});
- card.querySelector("h3").setAttribute("tabindex","-1");
- card.querySelector("h3").focus({preventScroll:true});
 });
 })();
