@@ -12,8 +12,6 @@
   if (!dialog) return;
   const full = dialog.querySelector(".gallery-full-image");
   const title = dialog.querySelector(".gallery-dialog-title");
-  const count = dialog.querySelector(".gallery-dialog-count");
-  const note = dialog.querySelector(".gallery-dialog-note");
   let active = null;
   function makeButton(cls, text, label) {
     const b = document.createElement("button");
@@ -24,8 +22,6 @@
     const frame=active.frames[active.index];
     title.textContent=active.name;
     full.src=frame.src; full.alt=frame.alt;
-    count.textContent=(active.index+1)+" / "+active.frames.length;
-    note.textContent=active.index===0 ? "Изображение услуги" : "Иллюстративный пример, созданный ИИ";
   }
   function openFull(gallery){
     active=gallery;
@@ -47,20 +43,18 @@
     const gallery=document.createElement("div");
     gallery.className="service-gallery";gallery.setAttribute("aria-label","Примеры: "+name);
     const photo=makeButton("gallery-photo","","Увеличить изображение: "+name);
-    const expand=document.createElement("span");expand.className="gallery-expand";expand.textContent="Увеличить";expand.setAttribute("aria-hidden","true");
     const back=makeButton("gallery-arrow prev","‹","Предыдущее изображение: "+name);
     const next=makeButton("gallery-arrow next","›","Следующее изображение: "+name);
-    const counter=document.createElement("span");counter.className="gallery-counter";counter.setAttribute("aria-live","polite");
-    original.before(gallery);photo.append(original,expand);gallery.append(photo,back,next,counter);
-    const state={name,frames,index:0,render(){
+    original.before(gallery);photo.append(original);gallery.append(photo,back,next);
+    const state={name,frames,card,index:0,render(){
       const frame=frames[this.index]; original.src=frame.src;original.alt=frame.alt;
-      counter.textContent=(this.index===0?"Фото услуги":"Пример ИИ")+" · "+(this.index+1)+"/"+frames.length;
     }};
     state.render();
     photo.addEventListener("click",()=>openFull(state));
     back.addEventListener("click",()=>shift(state,-1));
     next.addEventListener("click",()=>shift(state,1));
   });
+  dialog.querySelector(".gallery-request").addEventListener("click",()=>{const request=active?.card.querySelector(".service-request");if(request){dialog.close();request.click();}});
   dialog.querySelector(".gallery-dialog-close").addEventListener("click",()=>dialog.close());
   dialog.querySelector(".gallery-stage .prev").addEventListener("click",()=>{if(active)shift(active,-1)});
   dialog.querySelector(".gallery-stage .next").addEventListener("click",()=>{if(active)shift(active,1)});
