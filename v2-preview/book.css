@@ -128,3 +128,74 @@
 }
 @media(min-width:761px) and (max-width:950px){.hero .collage.rp-book-host{padding:12px}.rp-book-body{height:clamp(275px,32vw,350px)}}
 @media(max-width:760px){.rp-book-body{height:clamp(245px,72vw,390px)}.hero .collage.rp-book-host{padding:9px}}
+
+/* Large, price-led album. The book is the leading element of the hero. */
+.hero .collage.rp-book-host{gap:10px}
+.rp-book-index-tile{position:relative}
+.rp-book-index-price{position:absolute;bottom:5px;left:5px;right:auto;max-width:calc(100% - 10px);background:#fffefa;color:#17201f;font-size:clamp(10px,1vw,14px);line-height:1.15;font-weight:800;padding:6px 8px;border-radius:3px;box-shadow:0 2px 6px #17201f20}
+.rp-book-item figcaption.rp-book-product-info{display:flex;flex-direction:column;gap:4px;overflow:visible;-webkit-line-clamp:unset;font-size:inherit;flex-shrink:0}
+.rp-book-product-name{font-weight:800;font-size:clamp(11px,1.05vw,17px);line-height:1.15;display:block}
+.rp-book-product-price{font-size:clamp(12px,1.35vw,22px);line-height:1.14;font-weight:900;color:#a93316;overflow-wrap:anywhere;display:block}
+.rp-book-pricing-note{margin:0;text-align:center;color:#4f5b58;font:12px/1.35 Arial,sans-serif}
+.rp-book-pricing-note a{text-underline-offset:2px}
+@media(min-width:1101px){
+ .hero.wrap{max-width:1540px;grid-template-columns:minmax(0,.66fr) minmax(0,1.74fr);gap:clamp(24px,2.4vw,36px);padding-top:48px;padding-bottom:58px}
+ .hero h1{font-size:clamp(42px,4.7vw,72px);letter-spacing:-3px}
+ .hero .lead{font-size:17px}
+ .hero .collage.rp-book-host{padding:clamp(17px,1.8vw,25px)}
+ .rp-book-body{height:clamp(460px,41vw,590px)}
+ .rp-book-page{padding:clamp(14px,1.4vw,21px)}
+ .rp-book-item{gap:7px}.rp-book-items{gap:12px}
+ .rp-book-cover-title{font-size:clamp(33px,4vw,58px)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .hero.wrap{max-width:1040px;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:32px;padding-bottom:40px}
+ .hero>div:first-child{max-width:820px}.hero h1{font-size:clamp(46px,6vw,64px);letter-spacing:-2.5px}
+ .hero .collage.rp-book-host{width:100%;padding:18px}
+ .rp-book-body{height:clamp(420px,55vw,525px)}
+ .rp-book-product-name{font-size:16px}.rp-book-product-price{font-size:20px}
+}
+@media(max-width:760px){
+ .rp-book-body{height:clamp(295px,89vw,455px)}
+ .rp-book-item .rp-book-product-name{font-size:12px}
+ .rp-book-item .rp-book-product-price{font-size:13px}
+ .rp-book-index-price{font-size:10px;padding:4px 5px;bottom:3px;left:3px;max-width:calc(100% - 6px)}
+ .rp-book-pricing-note{font-size:11px}
+}
+/* Side catalogue navigation paired with the oversized book. */
+.rp-hero-sidebar{min-width:0}
+.rp-hero-catalog{margin:18px 0 20px;background:#fffefa;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rp-hero-catalog summary{background:var(--ink);color:#fffefa;padding:11px 15px;font-size:15px;line-height:1.2;font-weight:800;cursor:pointer}
+nav.rp-hero-service-menu{display:grid;grid-template-columns:1fr;gap:0;padding:5px 0}
+.rp-hero-service-menu a{min-width:0;padding:5px 13px;font-size:14px;line-height:1.25;color:var(--ink);border-left:3px solid transparent;transition:background .12s}
+.rp-hero-service-menu a:hover,.rp-hero-service-menu a:focus-visible{background:#edf1e9}
+.rp-hero-service-menu a.is-on-spread{border-left-color:var(--orange);background:#e5efdb;font-weight:700}
+.rp-hero-sidebar .actions{gap:8px;margin-top:12px}
+.rp-hero-sidebar .actions .btn{min-height:44px}
+@media(min-width:1101px){
+ .hero.wrap{grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:start;gap:clamp(24px,2.4vw,36px);padding-top:28px;padding-bottom:38px;max-width:1540px}
+ .hero .rp-hero-sidebar h1{font-size:clamp(27px,2.25vw,36px);line-height:1.08;letter-spacing:-.7px;margin:12px 0}
+ .hero .rp-hero-sidebar .lead{font-size:14px;line-height:1.45;margin:0 0 12px}
+ .hero .rp-hero-sidebar .eyebrow{font-size:10px;letter-spacing:.7px;line-height:1.25}
+ .rp-hero-sidebar .hero-note{font-size:12px;line-height:1.4;margin:12px 0 0}
+ .rp-hero-service-menu a{font-size:13px;padding:5px 12px}
+ .hero .collage.rp-book-host{position:relative;margin:0;min-width:0}
+ .rp-book-body{height:clamp(500px,44vw,635px)}
+ .rp-hero-sidebar .actions .btn{padding:10px 12px;font-size:13px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .hero.wrap{grid-template-columns:minmax(0,225px) minmax(0,1fr);gap:20px;align-items:start;max-width:1150px}
+ .hero .rp-hero-sidebar h1{font-size:27px;line-height:1.1;letter-spacing:-.6px;margin:10px 0}
+ .hero .rp-hero-sidebar .lead{font-size:14px;line-height:1.4}
+ .hero .rp-hero-sidebar .eyebrow{font-size:10px}
+ .rp-hero-service-menu a{font-size:12px;padding:5px 10px}
+ .rp-book-body{height:clamp(390px,48vw,515px)}
+}
+@media(max-width:760px){
+ .rp-hero-sidebar .rp-hero-catalog{margin:14px 0}
+ .hero .rp-hero-sidebar h1{font-size:clamp(34px,10vw,50px)}
+ .rp-hero-service-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .rp-hero-service-menu a{padding:8px;font-size:13px}
+ .hero .collage.rp-book-host{scroll-margin-top:80px}
+}
+@media(max-width:360px){.rp-hero-service-menu{grid-template-columns:1fr!important}}
