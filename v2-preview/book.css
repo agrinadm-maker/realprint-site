@@ -114,3 +114,17 @@
 }
 
 .rp-book-empty{grid-column:1/-1;align-self:center;text-align:center;font-size:13px;font-weight:700;color:#66716e;}
+
+/* Larger open spread, with larger photos and more legible captions. */
+@media(min-width:951px){
+ .hero.wrap{max-width:1360px;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);gap:clamp(26px,3vw,45px);align-items:center}
+ .hero .collage.rp-book-host{padding:clamp(18px,2vw,28px)}
+ .rp-book-body{height:clamp(345px,34vw,470px)}
+ .rp-book-item figcaption{font-size:clamp(13px,1.12vw,16px)}
+ .rp-book-page-number{font-size:10px}
+ .rp-book-name{font-size:15px}
+ .rp-book-caption{font-size:12px}
+ .rp-book-index-title{font-size:24px}
+}
+@media(min-width:761px) and (max-width:950px){.hero .collage.rp-book-host{padding:12px}.rp-book-body{height:clamp(275px,32vw,350px)}}
+@media(max-width:760px){.rp-book-body{height:clamp(245px,72vw,390px)}.hero .collage.rp-book-host{padding:9px}}
