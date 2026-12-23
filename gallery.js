@@ -13,6 +13,7 @@
   const full = dialog.querySelector(".gallery-full-image");
   const title = dialog.querySelector(".gallery-dialog-title");
   let active = null;
+  const galleries=[];
   function makeButton(cls, text, label) {
     const b = document.createElement("button");
     b.type = "button"; b.className=cls; b.textContent=text; b.setAttribute("aria-label",label); return b;
@@ -49,11 +50,14 @@
     const state={name,frames,card,index:0,render(){
       const frame=frames[this.index]; original.src=frame.src;original.alt=frame.alt;
     }};
+    galleries.push({state,photo,back,next,gallery});
     state.render();
     photo.addEventListener("click",()=>openFull(state));
     back.addEventListener("click",()=>shift(state,-1));
     next.addEventListener("click",()=>shift(state,1));
   });
+  function refresh(){for(const g of galleries){const s=window.RealPrintData?.services?.find(x=>x.id===g.state.card.dataset.serviceId);if(!s)continue;g.state.name=s.title;g.state.frames[0]={src:s.image,alt:s.title};for(let i=1;i<g.state.frames.length;i++)g.state.frames[i].alt=s.title+" — иллюстративный пример "+i;g.photo.setAttribute("aria-label","Увеличить изображение: "+s.title);g.back.setAttribute("aria-label","Предыдущее изображение: "+s.title);g.next.setAttribute("aria-label","Следующее изображение: "+s.title);g.gallery.setAttribute("aria-label","Примеры: "+s.title);g.state.render();if(active===g.state&&dialog.open)showFull()}}
+  document.addEventListener("realprint:data",refresh);refresh();
   dialog.querySelector(".gallery-request").addEventListener("click",()=>{const request=active?.card.querySelector(".service-request");if(request){dialog.close();request.click();}});
   dialog.querySelector(".gallery-dialog-close").addEventListener("click",()=>dialog.close());
   dialog.querySelector(".gallery-stage .prev").addEventListener("click",()=>{if(active)shift(active,-1)});
