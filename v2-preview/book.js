@@ -76,7 +76,7 @@
     const menu=document.querySelector(".rp-hero-service-menu");
     const menuDetails=document.querySelector(".rp-hero-catalog");
     if(menuDetails&&window.matchMedia("(max-width:760px)").matches)menuDetails.open=false;
-    function buildMenu(){if(!menu)return;menu.replaceChildren();for(const [i,s] of services.entries()){const link=$("a","",s.title);link.href="#service-"+s.id;link.dataset.bookService=s.id;link.setAttribute("aria-label",s.title+", открыть разворот альбома");link.addEventListener("click",event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();go(1+Math.floor(i/4));if(window.matchMedia("(max-width:760px)").matches){menuDetails.open=false;host.scrollIntoView({block:"start",behavior:"smooth"})}});menu.append(link)}}
+    function buildMenu(){if(!menu)return;menu.replaceChildren();for(const [i,s] of services.entries()){const link=$("a","",s.title);link.href="#service-"+s.id;link.dataset.bookService=s.id;link.setAttribute("aria-label",s.title+", открыть разворот альбома");link.addEventListener("click",event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();go(1+Math.floor(i/4));if(window.matchMedia("(max-width:999px)").matches){menuDetails.open=false;document.querySelector(".mobile-menu-toggle[aria-expanded=true]")?.click();host.scrollIntoView({block:"start",behavior:"smooth"})}else if(host.getBoundingClientRect().top<0||host.getBoundingClientRect().top>window.innerHeight){host.closest(".hero").scrollIntoView({block:"start",behavior:"smooth"})}});menu.append(link)}}
     let at = 0;
     let busy = false;
     let completed = null;
