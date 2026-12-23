@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Кабинет владельца · Реал Принт</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Arial,sans-serif;background:#f2f0eb;color:#17201f}a{color:inherit}.wrap{max-width:1120px;padding:20px;margin:auto}header{border-bottom:1px solid #d6d7ce}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:23px;font-weight:900;text-decoration:none}.brand i{font-style:normal;color:#f26943}h1{font-size:clamp(29px,5vw,47px);line-height:1.08;margin:14px 0}.card,details{padding:18px;background:#fffefa;border:1px solid #d6d7ce;border-radius:12px;margin:12px 0;min-width:0}details>summary{cursor:pointer;font-size:18px;font-weight:700;overflow-wrap:anywhere}button,.btn{display:inline-block;background:#17201f;color:white;padding:11px 16px;font:700 14px Arial,sans-serif;border:0;border-radius:6px;text-decoration:none;cursor:pointer}.primary{background:#c8f169;color:#17201f}.secondary{background:#fffefa;color:#17201f;border:1px solid #17201f}.muted{color:#66716e}.small{font-size:13px}.notice{background:#fff2da;border:1px solid #e7c77b;border-radius:8px;padding:13px 15px}.alert{background:#ffe5de;color:#8b2b16;padding:12px;border-radius:7px}.success{background:#dce7d1;padding:12px;border-radius:7px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.toolbar input[type=file]{max-width:100%;width:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.service-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}.field{display:block;font-weight:700;margin:14px 0}.field input,.field textarea{display:block;font:inherit;width:100%;padding:10px;border:1px solid #b8beb9;border-radius:6px;color:#17201f;background:#fff}.field textarea{min-height:75px;resize:vertical}.field input[type=checkbox]{display:inline;width:auto;margin-right:8px}.field input:focus,.field textarea:focus{outline:2px solid #4f7020;outline-offset:1px}.key{display:block;color:#66716e;font:12px/1.5 monospace;overflow-wrap:anywhere}.preview{background:#f2f0eb;border:1px solid #d6d7ce;border-radius:10px;padding:12px;align-self:start;min-width:0}.preview img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;background:#d6d7ce}.preview h3,.preview p{overflow-wrap:anywhere;white-space:pre-wrap}.preview strong{font-size:18px}.option{display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:10px;border-top:1px solid #d6d7ce;padding:4px 0}.option .field{margin:5px 0}.sticky{position:sticky;bottom:0;background:#f2f0ebf4;padding:12px 0;border-top:1px solid #d6d7ce;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sticky [role=status]{font-size:14px}.remove{background:#fffefa;color:#8b2b16;border:1px solid #cfa599}.hide{display:none!important}.count{font-size:14px;color:#4f5b58}@media(max-width:720px){.wrap{padding:12px}.grid,.service-grid{grid-template-columns:1fr;gap:0}.option{grid-template-columns:1fr;gap:3px}.card,details{padding:13px}.preview{max-width:410px}.sticky .btn,.sticky button{width:100%}}
+</style></head>
+<body><header><div class="wrap head"><a class="brand" href="./">РЕАЛ<i>•</i>ПРИНТ</a><a href="./">Вернуться на сайт</a></div></header>
+<main class="wrap"><h1>Кабинет владельца</h1>
+<section id="server" class="card hide" aria-labelledby="server-title"><h2 id="server-title">Защищённый кабинет подключён</h2><p>Войдите на сервер, чтобы редактировать общий каталог для всех посетителей.</p><a class="btn primary" href="admin/index.php">Войти в кабинет</a></section>
+<section id="local" aria-labelledby="local-title"><h2 id="local-title">Локальный редактор</h2>
+<p class="notice"><strong>Это локальный черновик, не публикация.</strong> Изменения видны здесь, не обновляют сайт и не сохраняются после закрытия страницы. Скачайте изменённый content.json и передайте его для публикации. Реальный кабинет подключается на PHP-хостинге с HTTPS. Не вводите пароли, API-ключи или персональные данные.</p>
+<div class="card"><div class="toolbar"><button id="load" type="button" class="secondary">Загрузить текущий каталог</button><label for="import"><b>Открыть файл content.json:</b></label><input id="import" type="file" accept=".json,application/json"><button id="exportTop" type="button" class="primary" disabled>Скачать черновик JSON</button></div><p id="status" role="status" aria-live="polite" class="muted small">Загружается текущий каталог…</p></div>
+<div id="form" class="hide"></div>
+<div id="bottom" class="sticky hide"><button id="export" type="button" class="primary">Скачать content.json</button><span id="draftStatus" role="status">Изменения не публикуются автоматически.</span></div></section>
+</main><script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n};
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const safeKey=k=>/^[a-zA-Z0-9_.-]{1,120}$/.test(k)&&!['__proto__','prototype','constructor'].includes(k);
+const safeImage=value=>/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:webp|png|jpe?g)$/i.test(value)&&!value.includes('..');
+const safeLink=value=>value===''||/^(?:https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s<>"']*)?|tel:\+?[0-9-]+|mailto:[^\s<>"?]+@[^\s<>"?]+)$/i.test(value);
+const publicExtra=(v)=>{if(Array.isArray(v))return v.map(publicExtra);if(!plain(v))return v;return Object.fromEntries(Object.entries(v).filter(([k])=>safeKey(k)&&!/(?:token|secret|password|api[_-]?key|credential)/i.test(k)).map(([k,val])=>[k,publicExtra(val)]))};
+const textval=(v,max=5000)=>{if(typeof v!=='string'||[...v].length>max)throw Error('Неверное или слишком длинное текстовое поле.');return v};
+const textmap=(v)=>{if(v===undefined)return {};if(!plain(v)||Object.keys(v).length>300)throw Error('Некорректная структура текстовых полей.');return Object.fromEntries(Object.entries(v).map(([k,val])=>{if(!safeKey(k))throw Error('Недопустимый ключ поля.');return [k,textval(val)]}))};
+const priceval=v=>{if(v===undefined||v===null||v==='')return null;const p=typeof v==='number'?v:Number(v);if(!Number.isFinite(p)||p<0||p>100000000)throw Error('Цена должна быть от 0 до 100 000 000 ₽.');return p};
+const rub=n=>n===null||n===''?'По запросу':new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:2}).format(Number(n));
+const labels={phoneDisplay:'Телефон на сайте',phoneHref:'Телефон (ссылка для звонка)',address:'Адрес',hours:'График работы',email:'Электронная почта',vkUrl:'Ссылка сообщества ВК',vkMessageUrl:'Ссылка на сообщения ВК',mapUrl:'Ссылка на карту',heroTitle:'Заголовок баннера',heroSubtitle:'Описание баннера',heroNote:'Примечание на баннере'};
+let data=null,dirty=false,source='текущий сайт',busy=false;
+function normalize(raw){
+ if(!plain(raw)||!Array.isArray(raw.services)||raw.services.length<1||raw.services.length>250)throw Error('В файле должен быть список services.');
+ const d=publicExtra(raw),ids=new Set();
+ d.texts=textmap(raw.texts);d.contacts=textmap(raw.contacts);d.textLabels=textmap(raw.textLabels);
+ d.services=raw.services.map(s=>{
+  if(!plain(s))throw Error('Неверная запись услуги.');
+  const id=textval(s.id,100);if(!safeKey(id)||ids.has(id))throw Error('Идентификаторы услуг должны быть уникальными.');ids.add(id);
+  const title=textval(s.title,200).trim();if(!title)throw Error('Услуге нужно название.');
+  const img=textval(s.image,250);if(!safeImage(img))throw Error('Допустим только относительный путь к JPG, PNG или WebP.');
+  if(s.options!==undefined&&(!Array.isArray(s.options)||s.options.length>30))throw Error('Недопустимый список опций.');
+  return {...publicExtra(s),id,title,description:textval(s.description??''),image:img,price:priceval(s.price),unit:textval(s.unit??'шт.',40),available:s.available!==false,options:(s.options??[]).map(o=>{if(!plain(o))throw Error('Некорректная опция.');return {...publicExtra(o),name:textval(o.name??'',160),price:priceval(o.price),unit:textval(o.unit??'за заказ',40)}})};
+ });
+ // Capability flags never enabled by loading a file locally. Preserve safe non-secret public options.
+ d.config={...(plain(d.config)?d.config:{}),adminEnabled:false,vkOrdersEnabled:false,vkOrderEnabled:false};
+ if(own(d.config,'vkOrderEndpoint'))d.config.vkOrderEndpoint='api/order.php';
+ return d;
+}
+function status(message,kind='muted'){const node=byId('status');node.textContent=message;node.className=kind+' small'}
+function markDirty(){dirty=true;byId('draftStatus').textContent='Есть правки · скачайте черновик, чтобы их не потерять.'}
+function field(name,value,opts,onChange){
+ const label=el('label','field');label.append(el('span','',name));
+ const input=el(opts.multiline?'textarea':'input');
+ if(!opts.multiline)input.type=opts.type??'text';
+ if(opts.type==='checkbox')input.checked=Boolean(value);else input.value=value??'';
+ if(opts.maxlength)input.maxLength=opts.maxlength;
+ if(opts.type==='number'){input.min='0';input.max='100000000';input.step='0.01';input.inputMode='decimal'}
+ if(opts.key)label.append(el('span','key',opts.key));
+ label.append(input);
+ input.addEventListener('input',()=>{onChange(opts.type==='checkbox'?input.checked:input.value);markDirty()});
+ return {label,input};
+}
+function card(title,subtitle){const n=el('section','card');n.append(el('h2','',title));if(subtitle)n.append(el('p','muted small',subtitle));return n}
+function mapEditor(group,title){const c=card(title,'Текстовые поля исходного каталога. Изменения в черновике не публикуются.');const g=el('div','grid');
+ for(const k of Object.keys(data[group])){const f=field(data.textLabels[k]??labels[k]??k,data[group][k],{multiline:group==='texts',maxlength:5000,key:k},v=>data[group][k]=v);g.append(f.label)}
+ if(!g.children.length)g.append(el('p','muted','В этом файле нет полей.'));c.append(g);return c;
+}
+function optionsEditor(service){const d=el('details');d.append(el('summary','','Дополнительные опции калькулятора'));d.append(el('p','muted small','Опции считаются по цене и указанной единице: за заказ / за шт. / за м².'));const rows=el('div');
+ const render=()=>{rows.replaceChildren();service.options.forEach((op,i)=>{const row=el('div','option');const fields=[field('Название',op.name,{maxlength:160},v=>op.name=v),field('Цена, ₽',op.price,{type:'number'},v=>op.price=v===''?null:v),field('Единица',op.unit,{maxlength:40},v=>op.unit=v)];fields.forEach(f=>row.append(f.label));const remove=el('button','remove','Удалить');remove.type='button';remove.setAttribute('aria-label','Удалить опцию '+(i+1));remove.addEventListener('click',()=>{service.options.splice(i,1);render();markDirty()});row.append(remove);rows.append(row)})};
+ const add=el('button','secondary','Добавить опцию');add.type='button';add.addEventListener('click',()=>{if(service.options.length>=30)return;service.options.push({name:'',price:null,unit:'за заказ'});render();markDirty()});render();d.append(rows,add);return d;
+}
+function serviceEditor(s,number,paths){const d=el('details');if(number===0)d.open=true;const summary=el('summary','',s.title+' · '+rub(s.price));d.append(summary);const g=el('div','service-grid'),fields=el('div'),preview=el('div','preview'),previewLabel=el('p','muted small','Превью карточки · локально'),image=el('img'),imgNotice=el('p','muted small'),title=el('h3'),desc=el('p'),price=el('strong'),availability=el('p','muted small');image.alt='';image.loading='lazy';preview.append(previewLabel,image,imgNotice,title,desc,price,availability);
+ const render=()=>{summary.textContent=s.title+' · '+rub(s.price);title.textContent=s.title;desc.textContent=s.description;price.textContent=rub(s.price)+(s.price===null||s.price===''?'':' / '+s.unit);availability.textContent=s.available?'Доступна для заказа':'Недоступна для заказа';const good=safeImage(s.image);image.hidden=!good;imgNotice.textContent=good?'':'Укажите безопасный относительный путь к фото.';if(good&&image.getAttribute('src')!==s.image)image.setAttribute('src',s.image);else if(!good)image.removeAttribute('src')};
+ image.addEventListener('error',()=>{imgNotice.textContent='Фото по этому пути не найдено.'});
+ const f=(name,key,opt={})=>field(name,s[key],opt,v=>{s[key]=key==='price'&&v===''?null:v;render()});
+ fields.append(el('p','key','ID: '+s.id),f('Название','title',{maxlength:200}).label,f('Описание','description',{multiline:true,maxlength:5000}).label);
+ const pair=el('div','grid');pair.append(f('Цена, ₽ (пусто = по запросу)','price',{type:'number'}).label,f('Единица','unit',{maxlength:40}).label);fields.append(pair);
+ const imgField=f('Фото (путь к файлу JPG, PNG, WebP)','image',{maxlength:250});imgField.input.setAttribute('list','image-paths');fields.append(imgField.label,f('Доступна для заказа','available',{type:'checkbox'}).label,optionsEditor(s));g.append(fields,preview);d.append(g);render();return d;
+}
+function render(){
+ const form=byId('form');form.replaceChildren();
+ form.append(mapEditor('texts','Тексты сайта'),mapEditor('contacts','Контакты'));
+ const catalog=card('Каталог и прайс · '+data.services.length,'Задайте цену, описание и единицу расчёта. Названия услуг и фото используются в каталоге и калькуляторе.');
+ const paths=el('datalist');paths.id='image-paths';new Set(data.services.map(s=>s.image)).forEach(p=>{const o=el('option');o.value=p;paths.append(o)});catalog.append(paths);
+ data.services.forEach((s,i)=>catalog.append(serviceEditor(s,i,paths)));form.append(catalog);form.classList.remove('hide');byId('bottom').classList.remove('hide');
+ byId('exportTop').disabled=false;dirty=false;byId('draftStatus').textContent='Локальный черновик · не опубликован.';status('Источник: '+source+'. Загружено '+data.services.length+' услуг.','success');
+}
+function replaceData(raw,label){const next=normalize(raw);data=next;source=label;render()}
+function validateForExport(){
+ const d=normalize(data);for(const s of d.services){if(!s.title||!s.unit.trim()||!safeImage(s.image))throw Error('Проверьте название, единицу и путь к фото: '+s.title);s.unit=s.unit.trim();s.options=s.options.filter(o=>o.name.trim()!==''||o.price!==null).map(o=>{if(!o.name.trim()||o.price===null||!o.unit.trim())throw Error('У опции услуги «'+s.title+'» нужны название, цена и единица.');return o})}
+ for(const [k,v] of Object.entries(d.contacts))if(/(?:href|url|link)$/i.test(k)&&!safeLink(v))throw Error('Некорректная контактная ссылка: '+k);
+ return d;
+}
+function exportDraft(){if(!data)return;try{const d=validateForExport();const b=new Blob([JSON.stringify(d,null,2)+'\n'],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(b);const link=el('a');link.href=url;link.download='content.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);dirty=false;byId('draftStatus').textContent='Черновик скачан. Сайт ещё не обновлён.';status('Файл подготовлен для скачивания. Для общей публикации передайте content.json владельцу репозитория или через подключённый кабинет.','success')}catch(err){status(err.message,'alert');byId('status').scrollIntoView({block:'center',behavior:'smooth'})}}
+async function fetchJSON(path){const r=await fetch(path,{cache:'no-store',credentials:'same-origin',headers:{Accept:'application/json'}});if(!r.ok||!r.headers.get('content-type')?.includes('json'))throw Error('Каталог не найден.');return r.json()}
+async function loadCurrent(check=true){if(busy)return;if(check&&dirty&&!confirm('Заменить локальный черновик текущим каталогом? Скачайте файл перед заменой.'))return;busy=true;byId('load').disabled=true;try{replaceData(await fetchJSON('content.json'),'опубликованный content.json')}catch(err){status('Не удалось загрузить content.json. Выберите готовый JSON-файл с компьютера.','alert')}finally{busy=false;byId('load').disabled=false}}
+byId('load').addEventListener('click',()=>loadCurrent());
+byId('import').addEventListener('change',async ev=>{const file=ev.target.files?.[0];ev.target.value='';if(!file)return;if(dirty&&!confirm('Заменить несохранённый черновик импортируемым файлом?'))return;try{if(file.size>524288)throw Error('Файл превышает 512 КБ.');replaceData(JSON.parse(await file.text()),file.name)}catch(err){status('Файл не загружен: '+err.message,'alert')}});
+byId('export').addEventListener('click',exportDraft);byId('exportTop').addEventListener('click',exportDraft);
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+(async()=>{try{const active=await fetchJSON('api/content.php');if(active.config?.adminEnabled===true){byId('server').classList.remove('hide');byId('local').classList.add('hide');return}}catch{}await loadCurrent(false)})();
+</script></body></html>
