@@ -16,7 +16,7 @@ function normalize(input) {
     const row=input.services.find(s=>s && s.id===base.id);if(!row)return base;
     return {...base,title:typeof row.title==="string"?row.title:base.title,description:typeof row.description==="string"?row.description:base.description,image:safeRel(row.image)?row.image:base.image,price:typeof row.price==="number"&&Number.isFinite(row.price)&&row.price>=0?row.price:null,unit:typeof row.unit==="string"?row.unit:base.unit,available:row.available!==false,options:Array.isArray(row.options)?row.options.filter(o=>o&&typeof o.name==="string"&&typeof o.price==="number"&&Number.isFinite(o.price)&&o.price>=0&&typeof o.unit==="string"):[]}
   });
-  const texts={...fallback.texts};for(const k of Object.keys(texts))if(typeof input.texts[k]==="string")texts[k]=input.texts[k];
+  const texts={...fallback.texts};for(const k of Object.keys(texts))if(typeof input.texts[k]==="string")texts[k]=input.texts[k];for(const s of services){const k="book_price_"+s.id.replaceAll("-","_");if(typeof input.texts[k]==="string")texts[k]=input.texts[k].slice(0,120)}if(typeof input.texts.book_price_note==="string")texts.book_price_note=input.texts.book_price_note.slice(0,300);
   const contacts={...fallback.contacts};for(const k of Object.keys(contacts)) if(typeof input.contacts[k]==="string"&&(!["phoneHref","vkUrl","vkMessageUrl","email","mapUrl"].includes(k)||safeLink(k,input.contacts[k])))contacts[k]=input.contacts[k];
   return {services,texts,contacts,config:{vkOrderEnabled:input.config?.vkOrderEnabled===true||input.config?.vkOrdersEnabled===true,vkOrdersEnabled:input.config?.vkOrdersEnabled===true||input.config?.vkOrderEnabled===true},textLabels:input.textLabels&&typeof input.textLabels==="object"?input.textLabels:{}}
 }

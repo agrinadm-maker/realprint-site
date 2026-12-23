@@ -8,19 +8,26 @@
     if (value != null) node.textContent = String(value);
     return node;
   };
+  const currency=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
+  function priceFor(item, config) {
+    if(typeof item.price==="number"&&Number.isFinite(item.price)&&item.price>=0)return "от "+currency.format(item.price)+" ₽"+(item.unit?"/"+item.unit:"");
+    const key="book_price_"+String(item.id||"").replaceAll("-","_");return String(config?.texts?.[key]||"Цена по запросу");
+  }
   function sourceServices() {
     const config = window.RealPrintData;
     if (Array.isArray(config?.services)) {
       return config.services.filter(item => item && item.available !== false).map(item => ({
         title: String(item.title || item.name || "").trim(),
         image: String(item.image || item.cover || "").trim(),
-        id: item.id
+        id: item.id,
+        priceLabel: priceFor(item,config)
       })).filter(item => item.title);
     }
     return Array.from(document.querySelectorAll(".service-feature")).map(card => ({
       title: (card.querySelector("h3")?.textContent || "").trim(),
       image: card.querySelector("img")?.getAttribute("src") || "",
-      id: card.dataset.serviceId
+      id: card.dataset.serviceId,
+      priceLabel:"Цена по запросу"
     })).filter(item => item.title);
   }
   function safeImage(src) {
@@ -63,7 +70,13 @@
     tabs.setAttribute("role", "group");
     tabs.setAttribute("aria-label", "Выбрать разворот");
     const caption = $("p", "rp-book-caption", "Листайте альбом · иллюстративные примеры печати");
-    host.append(header, viewport, controls, tabs, caption);
+    const pricingNote=$("p","rp-book-pricing-note");
+    function updatePriceNote(){pricingNote.replaceChildren(document.createTextNode(window.RealPrintData?.texts?.book_price_note||"Цены ориентировочные, окончательную стоимость уточняет типография."),document.createTextNode(" "));const source=$("a","","Источник ориентиров");source.href="https://quryr.github.io/realprint43/";source.target="_blank";source.rel="noopener noreferrer";pricingNote.append(source)}
+    updatePriceNote();host.append(header, viewport, controls, tabs, caption,pricingNote);
+    const menu=document.querySelector(".rp-hero-service-menu");
+    const menuDetails=document.querySelector(".rp-hero-catalog");
+    if(menuDetails&&window.matchMedia("(max-width:760px)").matches)menuDetails.open=false;
+    function buildMenu(){if(!menu)return;menu.replaceChildren();for(const [i,s] of services.entries()){const link=$("a","",s.title);link.href="#service-"+s.id;link.dataset.bookService=s.id;link.setAttribute("aria-label",s.title+", открыть разворот альбома");link.addEventListener("click",event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();go(1+Math.floor(i/4));if(window.matchMedia("(max-width:760px)").matches){menuDetails.open=false;host.scrollIntoView({block:"start",behavior:"smooth"})}});menu.append(link)}}
     let at = 0;
     let busy = false;
     let completed = null;
@@ -89,6 +102,7 @@
           const tile = $("div", "rp-book-index-tile");
           if (image) { const img = $("img"); img.src = image; img.alt = ""; img.decoding = "async"; tile.append(img); }
           else tile.append($("span", "", item.title.slice(0,1)));
+          const tag=$("span","rp-book-index-price",String(item.priceLabel||"Цена по запросу").split(" · ")[0]);tile.append(tag);
           grid.append(tile);
         });
         if (!services.length) grid.append($("p", "rp-book-empty", "Уточните доступность услуг у типографии."));
@@ -112,7 +126,7 @@
             placeholder.setAttribute("aria-hidden", "true");
             figure.append(placeholder);
           }
-          figure.append($("figcaption", "", item.title));
+          const details=$("figcaption","rp-book-product-info");details.append($("span","rp-book-product-name",item.title),$("strong","rp-book-product-price",item.priceLabel||"Цена по запросу"));figure.append(details);
           items.append(figure);
         });
         if (!subset.length) {
@@ -132,6 +146,7 @@
       next.disabled = at >= count() - 1;
       number.textContent = String(at + 1).padStart(2, "0") + " / " + String(count()).padStart(2, "0");
       name.textContent = label(at);
+      if(menu){const target=at>0?services.slice((at-1)*4,(at-1)*4+4).map(s=>s.id):[];for(const link of menu.querySelectorAll("a[data-book-service]"))link.classList.toggle("is-on-spread",target.includes(link.dataset.bookService))}
       Array.from(tabs.children).forEach((btn, n) => {
         btn.setAttribute("aria-pressed", String(n === at));
         btn.classList.toggle("is-active", n === at);
@@ -185,7 +200,7 @@
     }
     function refresh() {
       const fresh = sourceServices();
-      services = fresh;
+      services = fresh;updatePriceNote();buildMenu();
       at = Math.min(at, count() - 1);
       makeIndicators();
       finish();
@@ -209,7 +224,7 @@
     window.addEventListener("realprint:data", refresh);
     window.addEventListener("realprint:data-ready", refresh);
     window.RealPrintBook = { refresh };
-    makeIndicators();
+    buildMenu();makeIndicators();
     finish();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
